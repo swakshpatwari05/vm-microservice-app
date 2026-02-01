@@ -1,6 +1,9 @@
 const express = require('express');
 const router = express.Router();
-const { getAgeGroupData, getDemographicData } = require('../controllers/musicComposerController');
+const { getAgeGroupData, getDemographicData, createMusicComposer } = require('../controllers/musicComposerController');
+
+// Route to create/insert music composer data (POST)
+router.post('/', createMusicComposer);
 
 // Route for View 1: Listeners per age group
 router.get('/view1', getAgeGroupData);

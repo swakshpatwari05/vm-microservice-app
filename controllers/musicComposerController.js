@@ -1,10 +1,33 @@
 const musicComposerSchema = require('../models/MusicComposer');
 
+// POST - Create Music Composer Entry
+exports.createMusicComposer = async (req, res) => {
+  try {
+    // Get MusicComposer model from the specific database connection (VM3)
+    const MusicComposer = req.app.locals.musicDBConnection.model('MusicComposer', musicComposerSchema, 'musiccomposers');
+    
+    console.log("Received music composer data:", req.body);
+    console.log("Storing in Music DB (VM3 - 192.168.56.103) - Collection: musiccomposers");
+
+    // Create a new music composer entry
+    const composer = new MusicComposer(req.body);
+
+    // Save to the database
+    await composer.save();
+
+    // Send success response
+    res.status(201).json({ message: 'Music composer data saved successfully to VM3', data: composer });
+  } catch (error) {
+    console.error('Error creating music composer:', error);
+    res.status(500).json({ message: 'Server error', error: error.message });
+  }
+};
+
 // Controller for View 1: Number of listeners per age group
 exports.getAgeGroupData = async (req, res) => {
   try {
     // Get MusicComposer model from the specific database connection (VM3)
-    const MusicComposer = req.app.locals.musicDBConnection.model('MusicComposer', musicComposerSchema);
+    const MusicComposer = req.app.locals.musicDBConnection.model('MusicComposer', musicComposerSchema, 'musiccomposers');
     
     const ageGroups = [
       { label: '0-9', min: 0, max: 9 },
@@ -38,7 +61,7 @@ exports.getAgeGroupData = async (req, res) => {
 exports.getDemographicData = async (req, res) => {
   try {
     // Get MusicComposer model from the specific database connection (VM3)
-    const MusicComposer = req.app.locals.musicDBConnection.model('MusicComposer', musicComposerSchema);
+    const MusicComposer = req.app.locals.musicDBConnection.model('MusicComposer', musicComposerSchema, 'musiccomposers');
     
     // Aggregate to group by 'Country' and count listeners
     const data = await MusicComposer.aggregate([
