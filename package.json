@@ -1,12 +1,15 @@
 {
     "name": "backend",
     "version": "1.0.0",
-    "description": "",
+    "description": "Microservice Backend for Music Listener Behavior Analysis",
     "main": "App.js",
+    "engines": {
+        "node": ">=22.0.0"
+    },
     "scripts": {
         "start": "nodemon App.js"
     },
-    "keywords": [],
+    "keywords": ["microservice", "mongodb", "distributed-architecture"],
     "author": "",
     "license": "ISC",
     "dependencies": {

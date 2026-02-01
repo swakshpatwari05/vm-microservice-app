@@ -1,8 +1,11 @@
-const User = require('../models/SurveyResults');
+const musicComposerSchema = require('../models/MusicComposer');
 
 // Controller for View 1: Number of listeners per age group
 exports.getAgeGroupData = async (req, res) => {
   try {
+    // Get MusicComposer model from the specific database connection (VM3)
+    const MusicComposer = req.app.locals.musicDBConnection.model('MusicComposer', musicComposerSchema);
+    
     const ageGroups = [
       { label: '0-9', min: 0, max: 9 },
       { label: '10-19', min: 10, max: 19 },
@@ -16,7 +19,7 @@ exports.getAgeGroupData = async (req, res) => {
     // Use Promise.all to fetch the count of listeners in each age group
     const results = await Promise.all(
       ageGroups.map(async (group) => {
-        const count = await User.countDocuments({
+        const count = await MusicComposer.countDocuments({
           Age: { $gte: group.min, $lte: group.max },
         });
         return count;
@@ -34,8 +37,11 @@ exports.getAgeGroupData = async (req, res) => {
 // Controller for View 2: Number of listeners per demographic/place
 exports.getDemographicData = async (req, res) => {
   try {
+    // Get MusicComposer model from the specific database connection (VM3)
+    const MusicComposer = req.app.locals.musicDBConnection.model('MusicComposer', musicComposerSchema);
+    
     // Aggregate to group by 'Country' and count listeners
-    const data = await User.aggregate([
+    const data = await MusicComposer.aggregate([
       { $group: { _id: "$Country", count: { $sum: 1 } } },
       { $sort: { count: -1 } } // Sort by count in descending order
     ]);

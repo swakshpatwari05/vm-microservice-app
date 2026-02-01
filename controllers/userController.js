@@ -12,13 +12,17 @@
 //   res.status(201).json({ message: 'User data saved successfully' });
 // });
 
-const User = require('../models/SurveyResults');
+const userSchema = require('../models/User');
 
 // POST - Create User
 const createUser = async (req, res) => {
   try {
+    // Get User model from the specific database connection (VM2)
+    const User = req.app.locals.userDBConnection.model('User', userSchema);
+    
     // Log the incoming request body (JSON data)
     console.log("Received user data:", req.body);
+    console.log("Storing in User DB (VM2 - 192.168.56.102)");
 
     // Create a new user from the request body
     const user = new User(req.body);
